@@ -1,3 +1,14 @@
+# Content
+
+1. [Maven sample settings](https://github.com/apycazo/playground/wiki/Maven#maven-sample-settings-m2settingsxml)
+2. [Read properties from external sources](https://github.com/apycazo/playground/wiki/Maven/_edit#read-properties-from-an-external-source)
+3. [Generate WAR find additional manifest data](https://github.com/apycazo/playground/wiki/Maven/_edit#generate-war-with-extra-manifest-data)
+4. [Jetty plugin](https://github.com/apycazo/playground/wiki/Maven#jetty-plugin-configuration)
+5. [Compiler plugin](https://github.com/apycazo/playground/wiki/Maven#compiler-plugin)
+6. [Distribution management](https://github.com/apycazo/playground/wiki/Maven#distribution-management-config)
+7. [Local repositories](https://github.com/apycazo/playground/wiki/Maven#local-repository)
+8. [Resource filtering](https://github.com/apycazo/playground/wiki/Maven#resource-filtering-for-maven-properties)
+
 # Maven sample settings (.m2/settings.xml)
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
