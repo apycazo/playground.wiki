@@ -12,3 +12,4 @@
 | Remove line                | Ctrl + Y            |
 | Move line UP               | Ctrl + Shift + UP   |
 | Move line DOWN             | Ctrl + Shift + DOWN |
+| Select custom fold (fcom)  | Ctrl + Alt + .      |
