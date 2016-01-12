@@ -8,9 +8,9 @@
     <offline>false</offline>
     <servers>
         <server>
-            <id>vpm-demo-server</id>
+            <id>demo-server</id>
             <username>root</username>
-            <password>mvp1234</password>
+            <password>root</password>
         </server>
     </servers>
     <mirrors />
