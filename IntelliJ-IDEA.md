@@ -14,3 +14,4 @@
 | Move line DOWN             | Ctrl + Shift + DOWN |
 | Select custom fold (fcom)  | Ctrl + Alt + .      |
 | Create test                | Alt + Enter         |
+| Override/Implement method  | Ctrl + O            |
