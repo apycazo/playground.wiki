@@ -8,6 +8,7 @@
 6. [Distribution management](https://github.com/apycazo/playground/wiki/Maven#distribution-management-config)
 7. [Local repositories](https://github.com/apycazo/playground/wiki/Maven#local-repository)
 8. [Resource filtering](https://github.com/apycazo/playground/wiki/Maven#resource-filtering-for-maven-properties)
+9. [Sample plugins] (https://github.com/apycazo/playground/wiki/Maven#sample-plugin-list)
 
 # Maven sample settings (.m2/settings.xml)
 ```xml
@@ -146,3 +147,6 @@
     </resource>
 </resources>
 ```
+# Sample plugin list
+
+http://kirang89.github.io/blog/2013/01/20/uploading-your-jar-to-maven-central/ 
