@@ -140,5 +140,77 @@ public class J8Reference {
         list.stream().forEach(c);
     }
 
+    public static void testArrayStream()
+    {
+        String[] strings = {"a", "b", "c"};
+        Arrays.stream(strings).forEach((x) -> {
+            System.out.println("Value is " + x);
+        });
+    }
+
+    public static void testMapReduce()
+    {
+
+        // Generate a value list
+        List<TestSubject> list = TestSubject.samples();
+        // Find the test subject with the longest string value
+        String s = list.stream()
+                .map(TestSubject::getStringValue)
+                .reduce("", (a, b) -> a.length() >= b.length() ? a : b);
+        System.out.println("Subjects are:");
+        list.stream().forEach((x) -> System.out.println(x.getStringValue()));
+        System.out.println("Longest values is :" + s);
+    }
+
+    public static void testSimpleCollect()
+    {
+        // Generate a value list
+        List<TestSubject> list = TestSubject.samples();
+        List<String> strList = list.stream()
+                .filter(p -> p.getIntValue() < 4)
+                .map(TestSubject::getStringValue)
+                .collect(Collectors.toList());
+
+        strList.stream().forEach(p -> System.out.println("Col: " + p));
+
+    }
+
+    public static void testGroupByCollect()
+    {
+        List<TestSubject> list = TestSubject.samples();
+        Map<Long, List<TestSubject>> strList = list
+                .stream()
+                .collect(Collectors.groupingBy(TestSubject::getLongValue));
+        strList.keySet().stream().forEach(
+                key -> {
+                    System.out.println("K:" + key);
+                    List<TestSubject> entry = strList.get(key);
+                    entry.stream().forEach(v -> {
+                        System.out.println("\tV:" + v.getStringValue());
+                    });
+                }
+        );
+
+    }
+
+    public static void testCollectionToMap()
+    {
+        List<TestSubject> list = TestSubject.samples();
+        
+        // Alternate to Function.identity() is p -> p        
+        Map<Integer, TestSubject> map = list
+                .stream()
+                .collect(Collectors
+                        .toMap(TestSubject::getIntValue, Function.identity())
+                );
+        
+        map.keySet().stream().forEach(
+                key -> {
+                    TestSubject value = map.get(key);
+                    System.out.println(key + ":" + value.getStringValue());
+                }
+        );
+    }
+
 }
 ```
