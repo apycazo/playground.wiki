@@ -1,4 +1,4 @@
-'''java
+```java
 import static java.lang.System.out;
 import java.net.InetAddress;
 import java.net.NetworkInterface;
@@ -35,4 +35,4 @@ public class ListNets {
         out.printf("\n");
     }
 }
-'''
+```
