@@ -1,0 +1,119 @@
+# Run method after context loads
+
+```java
+@Slf4j
+@Component
+public class AfterContextLoads implements ApplicationListener<ContextRefreshedEvent> {
+    
+    @Override
+    public void onApplicationEvent(ContextRefreshedEvent event)
+    {
+        log.info("--- READY ---");
+        // just so a report can be logger after startup.
+    }
+}
+```
+
+# Spring Boot Unit test starter
+
+```java
+// To be replaced with the correct BootStrap class
+import com.alcatellucent.chameleon.thirdparties.vast.bs.BootStrap;
+import com.jayway.restassured.RestAssured;
+import lombok.extern.slf4j.Slf4j;
+import org.junit.Before;
+import org.junit.runner.RunWith;
+import org.slf4j.Marker;
+import org.slf4j.MarkerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
+import org.springframework.boot.test.IntegrationTest;
+import org.springframework.boot.test.SpringApplicationConfiguration;
+import org.springframework.test.context.junit4.SpringJUnit4ClassRunner;
+import org.springframework.test.context.web.WebAppConfiguration;
+/**
+ * Base class with the server initialization methods.
+ *
+ * @author Andres Picazo
+ */
+@Slf4j
+@WebAppConfiguration
+@RunWith(SpringJUnit4ClassRunner.class)
+@SpringApplicationConfiguration(classes = {BootStrap.class})
+@IntegrationTest("server.port:0")
+@EnableAutoConfiguration
+public class ServerInitializerHelper {
+    
+    @Value("${local.server.port}")
+    private int port;
+    protected final String NAME = "TEST-SERVER";
+    protected final Marker marker = MarkerFactory.getMarker(NAME);
+    protected String baseURL;
+ 
+    protected void trace(String format, Object... elems)
+    {
+        if (elems != null && elems.length > 0) {
+            log.debug(marker, format, elems);
+        } else {
+            log.debug(marker, format);
+        }
+    }
+ 
+    @Before
+    public void setup()
+    {
+        trace("Test server started on port {}", port);
+        RestAssured.port = port;
+        // Replace props with mocked URL
+        baseURL = "http://127.0.0.1:" + port;
+    }
+ 
+    public String getURL() { return baseURL; }
+  
+    public String getPath (String relativePath) 
+    {
+        if (relativePath.endsWith("/")) {
+            relativePath = relativePath.substring(0, relativePath.length()-1);
+        }
+        if (relativePath.startsWith("/")) {
+            return baseURL + relativePath;
+        }
+        else {
+            return baseURL + "/" + relativePath;
+        }
+    }
+}
+```
+
+# Add properties without an annotation
+
+```java
+@Bean
+public static PropertySourcesPlaceholderConfigurer placeHolderConfigurer() {
+    PropertySourcesPlaceholderConfigurer propertyConfigurer = new PropertySourcesPlaceholderConfigurer();
+    propertyConfigurer.setLocations(new PathMatchingResourcePatternResolver().getResources("classpath:/**/abc.properties"));
+    return propertyConfigurer;
+}
+```
+
+# Map a property list or array
+```java
+@Component
+@ConfigurationProperties(prefix = "test")
+public class PropTest {
+    
+    protected String [] locators = new String[0];    
+ 
+    @PostConstruct
+    protected void _init()
+    {
+        for (String s : locators) {
+            System.out.println("Found locator " + s);
+        }
+    }
+}
+```
+application.properties
+```
+test.locator : first,second
+```
