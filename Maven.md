@@ -9,6 +9,7 @@
 7. [Local repositories](https://github.com/apycazo/playground/wiki/Maven#local-repository)
 8. [Resource filtering](https://github.com/apycazo/playground/wiki/Maven#resource-filtering-for-maven-properties)
 9. [Sample plugins] (https://github.com/apycazo/playground/wiki/Maven#sample-plugin-list)
+10. [Spring version update] (https://github.com/apycazo/playground/wiki/Maven#spring-maven-version-update)
 
 # Maven sample settings (.m2/settings.xml)
 ```xml
