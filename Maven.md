@@ -150,3 +150,19 @@
 # Sample plugin list
 
 http://kirang89.github.io/blog/2013/01/20/uploading-your-jar-to-maven-central/ 
+
+# Spring maven version update
+
+```xml
+<build>
+	<plugins>
+		<plugin>
+			<groupId>org.codehaus.mojo</groupId>
+			<artifactId>versions-maven-plugin</artifactId>
+			<version>2.2</version>
+		</plugin>
+	</plugins>
+</build>
+```
+
+**Maven goal example**: ```versions:set -DnewVersion=1.1.0-SNAPSHOT```
