@@ -1,3 +1,5 @@
+## Get network interfaces
+
 ```java
 import static java.lang.System.out;
 import java.net.InetAddress;
@@ -36,3 +38,34 @@ public class ListNets {
     }
 }
 ```
+
+## Generate mapping list
+
+```java
+@RequestMapping(value = "/", produces = MediaType.APPLICATION_JSON_VALUE)
+public Map<String, Map<String,Object>> getMappings(
+		HttpServletRequest request)
+{
+	final Map<String, Map<String,Object>> services = new LinkedHashMap<>();
+	String base = request.getRequestURL().toString();
+	if (base.endsWith("/")) base = base.substring(0, base.length()-1);
+	String finalBase = base;
+
+	Map<RequestMappingInfo, HandlerMethod> x = mappings.getHandlerMethods();
+	x.keySet().forEach(rmi -> {
+		String beanClassName = x.get(rmi).getBeanType().getSimpleName();
+		HandlerMethod method = x.get(rmi);
+		Set<String> maps = rmi.getPatternsCondition().getPatterns();
+		String url = maps.isEmpty() ? "" : maps.iterator().next();
+		Map<String,Object> entry = services.get(beanClassName);
+		if (entry == null) {
+			entry = new LinkedHashMap<>();
+		}
+		entry.put(method.getMethod().getName(), finalBase + url);            
+		services.put(beanClassName, entry);
+	});
+	return services;
+}
+```
+
+
