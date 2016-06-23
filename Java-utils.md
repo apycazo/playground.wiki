@@ -41,6 +41,8 @@ public class ListNets {
 
 ## Generate mapping list
 
+Note: Requires ```@Autowired private RequestMappingHandlerMapping mappings;```
+
 ```java
 @RequestMapping(value = "/", produces = MediaType.APPLICATION_JSON_VALUE)
 public Map<String, Map<String,Object>> getMappings(
