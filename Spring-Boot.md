@@ -1,3 +1,25 @@
+# Annotations
+
+## Validation using a pattern (configprops)
+
+```java
+@NotNull
+@Pattern(regexp = "\\w+", message = "ID must only contains letters, numbers and '_'")
+private String id;
+```
+
+## Json order & ignore
+```java
+@JsonPropertyOrder({ "id", "firstname", "lastname" })
+@JsonInclude(Include.NON_EMPTY)
+public class User {
+    private Long id;
+    private String firstname;
+    private String lastname;
+}
+```
+
+
 # Run method after context loads
 
 ```java
