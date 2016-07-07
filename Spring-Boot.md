@@ -19,6 +19,14 @@ public class User {
 }
 ```
 
+# Include property info on META-INF
+
+```xml
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-configuration-processor</artifactId>
+</dependency>
+```
 
 # Run method after context loads
 
