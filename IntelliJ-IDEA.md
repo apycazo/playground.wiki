@@ -8,6 +8,7 @@
 * Awesome console
 * Lombok
 * Grep console
+* VisualVM Launcher (if https://visualvm.github.io/download.html is installed)
 
 ### Settings
 
