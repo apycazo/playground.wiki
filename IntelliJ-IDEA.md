@@ -9,6 +9,7 @@
 * Lombok
 * Grep console
 * VisualVM Launcher (if https://visualvm.github.io/download.html is installed)
+* Quick notes
 
 ### Settings
 
@@ -58,3 +59,5 @@ public ResponseEntity<Map<String,Object>> echo ()
 | Create test                | Alt + Enter             |
 | Override/Implement method  | Ctrl + O                |
 | Custom fold                | (select) Ctrl + Alt + T |
+| Insert live template       | Ctrl + J                |
+| Wrap with live template    | Ctrl + Alt + J          |
